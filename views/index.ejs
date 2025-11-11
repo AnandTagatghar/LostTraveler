@@ -1,0 +1,152 @@
+<% layout("/layouts/boilerPlate") -%>
+
+  <div class="flex justify-between items-center w-full">
+
+    <div class="inline-flex justify-start items-center gap-3 w-2/3 overflow-auto">
+      <a href="/listings?filter=Trending">
+        <div class="filterItem">
+          <i class="fa-solid fa-fire"></i>
+          <br>
+          <span>Trending</span>
+        </div>
+      </a>
+
+      <a href="/listings?filter=Rooms">
+        <div class="filterItem">
+          <i class="fa-solid fa-bed"></i>
+          <br>
+          <span>Rooms</span>
+        </div>
+      </a>
+
+      <a href="/listings?filter=Iconic Cities">
+        <div class="filterItem">
+          <i class="fa-solid fa-city"></i>
+          <br>
+          <span>Iconic Cities</span>
+        </div>
+      </a>
+
+      <a href="/listings?filter=Mountains">
+        <div class="filterItem">
+          <i class="fa-solid fa-mountain"></i>
+          <br>
+          <span>Mountains</span>
+        </div>
+      </a>
+
+      <a href="/listings?filter=Castles">
+        <div class="filterItem">
+          <i class="fa-solid fa-school-flag"></i>
+          <br>
+          <span>Castles</span>
+        </div>
+      </a>
+
+      <a href="/listings?filter=Amazing Pools">
+        <div class="filterItem">
+          <i class="fa-solid fa-person-swimming"></i>
+          <br>
+          <span>Amazing Pools</span>
+        </div>
+      </a>
+
+      <a href="/listings?filter=Camping">
+        <div class="filterItem">
+          <i class="fa-solid fa-campground"></i>
+          <br>
+          <span>Camping</span>
+        </div>
+      </a>
+
+      <a href="/listings?filter=Farms">
+        <div class="filterItem">
+          <i class="fa-solid fa-tractor"></i>
+          <br>
+          <span>Farms</span>
+        </div>
+      </a>
+
+      <a href="/listings?filter=Amazing Pools">
+        <div class="filterItem">
+          <i class="fa-solid fa-person-swimming"></i>
+          <br>
+          <span>Amazing Pools</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="inline-flex justify-center items-center">
+      <span class="inline-flex text-[1.2rem]">Display total after tax: </span>
+      <div class="inline-flex items-center justify-center ">
+        <!-- Toggle Switch -->
+        <label for="toggle" class="relative inline-flex items-center cursor-pointer">
+          <!-- Hidden Checkbox -->
+          <input type="checkbox" id="toggle" class="sr-only peer" />
+          <!-- Switch Track with Color Change on State -->
+          <div class="w-14 h-8 bg-red-500 rounded-full peer-checked:bg-green-500 transition-colors duration-300"></div>
+          <!-- Switch Knob with Transition -->
+          <div
+            class="absolute left-1 top-1 w-6 h-6 bg-white rounded-full shadow-md transform transition-transform duration-300 ease-in-out peer-checked:translate-x-6">
+          </div>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('toggle');
+    const knob = toggle.nextElementSibling.nextElementSibling; // Select the knob element
+
+
+    toggle.addEventListener('change', () => {
+      const spanEle = document.querySelectorAll(".priceItem > span > span");
+      if (toggle.checked) {
+        knob.classList.add('translate-x-6'); // Move knob right when toggled ON
+
+
+        spanEle.forEach(span => {
+          span.classList.replace("hidden", "inline-block");
+        });
+
+      } else {
+        knob.classList.remove('translate-x-6'); // Move knob back when toggled OFF
+
+        spanEle.forEach(span => {
+          span.classList.replace("inline-block", "hidden");
+        });
+      }
+    });
+  </script>
+
+  <div class="flex flex-wrap gap-4 justify-center items-center my-10">
+    <% for(let listing of listings){ %>
+      <div class="lg:w-[30%] sm:w-[45%] w-[95%] h-96 hover:scale-102 transform hover:opacity-90">
+        <a href="/listings/<%= listing._id %>">
+          <img src="<%= listing.image.url %>" alt="<%= listing.title %>" class="h-58 w-full rounded-xl">
+
+          <p class="mt-2 priceItem"><b>
+              Price:
+            </b>
+            ₹<%= listing.price %>
+              <span class="text-gray-500">/- per night
+                <span class="hidden">&nbsp; +18% GST</span>
+              </span>
+          </p>
+
+          <p class="mt-2"><b>
+              Title:
+            </b>
+            <%= listing.title %>
+          </p>
+
+          <p class="mt-2"><b>
+              Location:
+            </b>
+            <%= listing.location %>
+          </p>
+        </a>
+
+      </div>
+      <% } %>
+  </div>

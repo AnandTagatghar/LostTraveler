@@ -1,0 +1,148 @@
+<% layout("./layouts/boilerPlate") -%>
+
+  <style>
+    #map {
+      height: 400px;
+      width: 100%;
+    }
+  </style>
+
+  <script>
+    let listing = <%- JSON.stringify(listing) %>;
+  </script>
+
+
+  <div class="my-10 mx-auto w-1/2 text-xl">
+    <img src="<%= listing.image.url %>" alt="<%= listing.title %>" class="rounded-md">
+
+    <div class="mt-5">
+      <b>Owner: </b>
+      <%= listing.owner.username %>
+    </div>
+
+    <div class="mt-5">
+      <b>Title: </b>
+      <%= listing.title %>
+    </div>
+
+    <div class="mt-2">
+      <b>Description: </b>
+      <%= listing.description %>
+    </div>
+
+    <div class="mt-2">
+      <b>Category: </b>
+      <%= listing.category %>
+    </div>
+
+    <div class="mt-2">
+      <b>Price: </b>
+      ₹<%= listing.price %> <span class="text-gray-500">/- per night</span>
+    </div>
+
+    <div class="mt-2">
+      <b>Location: </b>
+      <%= listing.location %>
+    </div>
+
+    <div class="mt-2">
+      <b>Country: </b>
+      <%= listing.country %>
+    </div>
+  </div>
+
+  <% if(currentUser && currentUser.username==listing.owner.username){ %>
+
+    <form action="/listings/<%= listing._id %>?_method=DELETE" method="post">
+      <div class="mt-5 text-white mx-auto w-1/2">
+        <a href="/listings/edit/<%= listing._id %>"
+          class="p-2 border-1 hover:opacity-90 active:opactiy-100 bg-red-500 rounded-md px-10 hover:cursor-pointer inline-block">Edit</a>
+
+        <input type="submit" value="Delete"
+          class="p-2 border-1 hover:opacity-90 active:opactiy-100 bg-red-500 rounded-md px-10 hover:cursor-pointer inline-block">
+      </div>
+    </form>
+    <% } %>
+
+
+      <% if(currentUser !=undefined){ %>
+
+        <div class="my-10 mx-auto w-1/2 text-xl">
+          <h2 class="text-2xl">Your Review Matter's Us:</h2>
+          <form action="/listings/<%= listing._id %>/reviews" method="post">
+            <div class="mt-5">
+              <label class="text-xl" for="Comment">Comment:</label>
+              <br>
+              <textarea name="review[comment]" class="resize-none border-1 p-2 rounded w-full" id="comment"
+                placeholder="Escape to this charming beachfront cottage for a relaxing getaway. Enjoy stunning ocean views and easy access to the beach."
+                required rows="4"></textarea>
+            </div>
+
+            <div class="mt-5">
+              <!-- <br>
+              <input class="border-1 py-2 rounded w-full" type="range" min="0" max="5" value="5" id="rating"
+              name="review[rating]" required> -->
+
+              <label class="text-xl" for="rating">Rating:</label>
+              <br>
+              <fieldset class="starability-slot">
+                <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="0" checked
+                  aria-label="No rating." />
+                <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+                <label for="first-rate1" title="Terrible">1 star</label>
+                <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+                <label for="first-rate2" title="Not good">2 stars</label>
+                <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+                <label for="first-rate3" title="Average">3 stars</label>
+                <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+                <label for="first-rate4" title="Very good">4 stars</label>
+                <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+                <label for="first-rate5" title="Amazing">5 stars</label>
+              </fieldset>
+            </div>
+
+            <input type="submit" value="Submit review"
+              class="p-2 border-1 hover:opacity-90 active:opactiy-100 bg-red-500 rounded-md px-10 hover:cursor-pointer inline-block text-white text-xl">
+          </form>
+        </div>
+
+        <% } %>
+
+          <h2 class="text-2xl font-bold mt-10 text-center">All Reviews</h2>
+          <div class="my-10 mx-auto w-2/3 flex flex-wrap justify-center items-center gap-2">
+            <% for(let review of listing.reviews){ %>
+              <div class="p-4 border-1 rounded-md w-full lg:w-[48%]">
+                <b>Owner: </b><span class="text-gray-500">
+                  <%= review.owner.username %>
+                </span>
+                <br>
+                <b>Rating: </b>
+                <p class="text-gray-500 starability-result" data-rating="<%= review.rating %>">
+                </p>
+                <br>
+                <b>Comment: </b><span class="text-gray-500">
+                  <%= review.comment %>
+                </span>
+
+                <% if(currentUser && currentUser._id.equals(review.owner._id)){ %>
+
+                  <form action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE" method="post">
+                    <div class="mt-5 text-white mx-auto w-full">
+                      <a href="/listings/<%= listing._id %>/reviews/<%= review._id %>"
+                        class="p-2 border-1 hover:opacity-90 active:opactiy-100 bg-red-500 rounded-md px-10 hover:cursor-pointer inline-block">Edit</a>
+
+                      <input type="submit" value="Delete"
+                        class="p-2 border-1 hover:opacity-90 active:opactiy-100 bg-red-500 rounded-md px-10 hover:cursor-pointer inline-block">
+                    </div>
+                  </form>
+                  <% } %>
+              </div>
+              <% } %>
+          </div>
+
+          <div class="my-10 mx-auto w-2/3 flex flex-wrap justify-center items-center gap-2">
+            <h1 class="text-start w-full text-2xl">Where you&apos;ll be</h1>
+            <div class="mt-5" id="map"></div>
+          </div>
+
+          <script src="/scripts/mapbox.js"></script>

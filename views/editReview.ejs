@@ -1,0 +1,28 @@
+<% layout("./layouts/boilerPlate") -%>
+
+  <div class="my-10 mx-auto w-1/2">
+    <form action="/listings/<%= listingId %>/reviews/<%= review._id %>?_method=PATCH" method="post">
+      <h2 class="text-2xl text-center">Edit Review</h2>
+
+      <div class="mt-5">
+        <label class="text-xl" for="rating">Rating:</label>
+        <br>
+        <input class="border-1 p-2 rounded w-full" type="range" min="0" max="5" placeholder="Cozy Beachfront Cottage"
+          id="rating" name="review[rating]" value="<%= review.rating %>" required>
+      </div>
+
+      <div class="mt-5">
+        <label class="text-xl" for="comment">Comment:</label>
+        <br>
+        <textarea name="review[comment]" class="resize-none border-1 p-2 rounded w-full" id="comment"
+          placeholder="Escape to this charming beachfront cottage for a relaxing getaway. Enjoy stunning ocean views and easy access to the beach."
+          required rows="4"><%= review.comment %></textarea>
+      </div>
+
+
+
+      <button
+        class="w-full bg-red-500 rounded-xl mt-4 p-2 text-white hover:opacity-90 hover:cursor-pointer active:opactiy-100">Edit
+        listing</button>
+    </form>
+  </div>

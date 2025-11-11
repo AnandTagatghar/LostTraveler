@@ -1,0 +1,24 @@
+<% layout("/layouts/boilerPlate") -%>
+
+  <div class="my-30 mx-auto w-1/2">
+    <form action="/login" method="post">
+      <h2 class="text-2xl text-center">LogIn to LostTraveler!</h2>
+
+      <div class="mt-5">
+        <label class="text-xl" for="email">Email:</label>
+        <br>
+        <input type="email" name="email" class="resize-none border-1 p-2 rounded w-full" id="email"
+          placeholder="anandtagatghar@gmail.com" required />
+      </div>
+
+      <div class="mt-5">
+        <label class="text-xl" for="password">Password:</label>
+        <br>
+        <input class="border-1 p-2 rounded w-full" type="password" placeholder="**********" id="password"
+          name="password" required>
+      </div>
+
+      <button
+        class="w-full bg-red-500 rounded-xl mt-4 p-2 text-white hover:opacity-90 hover:cursor-pointer active:opactiy-100">LogIn</button>
+    </form>
+  </div>

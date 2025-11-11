@@ -1,0 +1,27 @@
+<% if(errorMsg.length> 0){ %>
+  <div class="w-1/2 p-2 rounded-md text-white bg-red-400 mx-auto my-5" id="flash">
+    <p class="flex justify-between items-center">
+      <span class="pl-4">
+        <%= errorMsg %>
+      </span>
+      <span id="flashCloseButton"
+        class="text-xl pr-4 hover:scale-105 transform hover:cursor-pointer hover:font-semibold active:font-bold active:text-black transition-all duration-500">X</span>
+    </p>
+
+  </div>
+  <% } %>
+
+    <% if(successMsg.length> 0){ %>
+      <div class="w-1/2 p-2 rounded-md text-white bg-green-400 mx-auto my-5" id="flash">
+        <p class="flex justify-between items-center">
+          <span class="pl-4">
+            <%= successMsg %>
+          </span>
+          <span id="flashCloseButton"
+            class="text-xl pr-4 hover:scale-105 transform hover:cursor-pointer hover:font-semibold active:font-bold active:text-black transition-all duration-500">X</span>
+        </p>
+      </div>
+      <% } %>
+
+
+        <script src="/scripts/flashScript.js" defer></script>

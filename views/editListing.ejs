@@ -1,0 +1,73 @@
+<% layout("/layouts/boilerPlate") -%>
+
+  <div class="my-10 mx-auto w-1/2">
+    <form action="/listings/<%= listing._id %>?_method=PATCH" method="post" enctype="multipart/form-data">
+      <h2 class="text-2xl text-center">Edit listing</h2>
+
+      <div class="mt-5">
+        <label class="text-xl" for="title">Title:</label>
+        <br>
+        <input class="border-1 p-2 rounded w-full" type="text" placeholder="Cozy Beachfront Cottage" id="title"
+          name="listing[title]" value="<%= listing.title %>" required>
+      </div>
+
+      <div class="mt-5">
+        <label class="text-xl" for="description">Description:</label>
+        <br>
+        <textarea name="listing[description]" class="resize-none border-1 p-2 rounded w-full" id="description"
+          placeholder="Escape to this charming beachfront cottage for a relaxing getaway. Enjoy stunning ocean views and easy access to the beach."
+          required rows="4"><%= listing.description %></textarea>
+      </div>
+
+      <div class="mt-5">
+        <label class="text-xl" for="category">Category:</label>
+        <br>
+        <select name="listing[category]" id="category" class="border-1 p-2 rounded w-full">
+          <% const options=["Mountains", "Rooms" , "Camping" ,"Iconic Cities","Castles","Amazing Pools", "Trending"
+            ,"Farms"]; %>
+            <% options.forEach(option=> { %>
+              <option value="<%= option %>" <%=option==listing.category ? "selected" :"" %> > <%= option %>
+              </option>
+              <% }) %>
+        </select>
+      </div>
+
+
+      <div class="mt-5">
+        <label class="text-xl" for="image">Image URL:</label>
+        <br>
+        <img src="<%= listing.image.url %>" width="110" height="110" alt="<%= listing.title %>">
+        <br>
+        <input type="file" class="p-2 rounded border-1 w-full"
+          placeholder="https://plus.unsplash.com/premium_photo-1689609950112-d66095626efb?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aG91c2V8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=900"
+          id="image" name="listing[imageUrl]" single />
+      </div>
+
+      <div class="flex justify-center items-center w-full gap-2 flex-wrap sm:flex-nowrap">
+        <div class="mt-5 sm:w-1/2 w-full">
+          <label class="text-xl" for="price">Price:</label>
+          <br>
+          <input class="border-1 p-2 rounded w-full" type="number" placeholder="1200" id="price" name="listing[price]"
+            value="<%= listing.price %>" required>
+        </div>
+
+        <div class="mt-5 sm:w-1/2 w-full">
+          <label class="text-xl" for="country">Country:</label>
+          <br>
+          <input class="border-1 p-2 rounded w-full" type="text" placeholder="India" id="country"
+            name="listing[country]" value="<%= listing.country %>" required>
+        </div>
+      </div>
+
+      <div class="mt-5">
+        <label class="text-xl" for="location">Location:</label>
+        <br>
+        <input class="border-1 p-2 rounded w-full" type="text" placeholder="Hyderabad, India" id="location"
+          name="listing[location]" value="<%= listing.location %>" required>
+      </div>
+
+      <button
+        class="w-full bg-red-500 rounded-xl mt-4 p-2 text-white hover:opacity-90 hover:cursor-pointer active:opactiy-100">Edit
+        listing</button>
+    </form>
+  </div>
